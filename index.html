@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>David Astolfi Laffitte — Ingeniero de Datos Junior | Marca Personal</title>
+  <meta name="description" content="Sitio web personal de David Astolfi Laffitte, estudiante de Ingeniería y Sistemas de Datos (ETSIT-UPM). Currículum interactivo, Vídeo CV, proyectos en GitHub y blog de ingeniería de datos.">
+  <meta property="og:title" content="David Astolfi Laffitte — Ingeniero de Datos Junior">
+  <meta property="og:description" content="Antes leía el partido en la pista. Hoy lo leo con datos. Currículum interactivo, proyectos en GitHub y blog de ingeniería de datos.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23091326'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='monospace' font-weight='700' font-size='28'%3EDA%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" aria-label="David Astolfi Laffitte">
+        <span class="brand-mark">DA</span>
+        <span class="brand-text">
+          <span class="brand-name">David Astolfi</span>
+          <span class="brand-sub">DATA ENGINEERING · UPM</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#acerca" data-i18n="nav.about">Acerca de</a></li>
+          <li><a href="#video-cv" data-i18n="nav.video">Presentación</a></li>
+          <li><a href="#cv-infografico" data-i18n="nav.cv">Currículum</a></li>
+          <li><a href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
+          <li><a href="#blog" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="assets/docs/cv-david-astolfi.pdf" download class="btn btn-primary btn-sm nav-cv-btn" data-i18n="nav.downloadCv">
+          Descargar CV
+        </a>
+
+        <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-label="Abrir menú" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- 01 // HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="availability-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.availability">Disponible para prácticas · Madrid, España</span>
+          </div>
+
+          <h1 class="hero-name">David Astolfi Laffitte</h1>
+          <p class="hero-role" data-i18n="hero.role">
+            Ingeniero de Datos Junior · Estudiante de Ingeniería y Sistemas de Datos (UPM)
+          </p>
+
+          <p class="hero-tagline" data-i18n="hero.taglineHtml">
+            <span class="hero-tagline-line hero-tagline-line--muted">Antes leía el partido <strong>en la pista.</strong></span>
+            <span class="hero-tagline-line hero-tagline-line--accent">Hoy lo leo <span class="hero-tagline-highlight">con datos.</span></span>
+          </p>
+
+          <p class="hero-summary" data-i18n="hero.summary">
+            Estudiante de 3.º en la ETSIT-UPM especializado en Python, SQL, bases de datos NoSQL y datos enlazados (RDF/SPARQL), combinando rigor técnico con visión de negocio y nivel C1 de inglés.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#video-cv" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span data-i18n="hero.ctaVideo">Ver Vídeo CV</span>
+            </a>
+            <a href="#cv-infografico" class="btn btn-outline-light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              <span data-i18n="hero.ctaInfographic">CV Infográfico</span>
+            </a>
+            <a href="assets/docs/cv-david-astolfi.pdf" download class="btn btn-outline-light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span data-i18n="hero.ctaPdf">CV en PDF</span>
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Redes profesionales">
+            <a href="https://www.linkedin.com/in/david-astolfi-laffitte/" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/Astolfi33" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.kaggle.com/dastolfi" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358"/></svg>
+              Kaggle
+            </a>
+            <a href="mailto:davidastolfi6@gmail.com" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              davidastolfi6@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Identity Telemetry Card -->
+        <aside class="hero-card" aria-label="Resumen de perfil">
+          <div class="hero-portrait-wrap">
+            <img src="assets/img/david-profile.jpg" alt="Retrato profesional de David Astolfi Laffitte" class="hero-portrait" width="112" height="112">
+            <div class="hero-card-meta">
+              <h2>David Astolfi Laffitte</h2>
+              <p>ETSIT · Universidad Politécnica de Madrid</p>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <div class="hero-metric-val">8,42 <span>/ 10</span></div>
+              <div class="hero-metric-label" data-i18n="hero.m1">6 Matrículas de Honor</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-val" data-i18n="hero.m2Val">1.º <span>ETSIT-UPM</span></div>
+              <div class="hero-metric-label" data-i18n="hero.m2">Mejor Expediente de 1.º curso</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-val">C1 <span>CAE</span></div>
+              <div class="hero-metric-label" data-i18n="hero.m3">Cambridge English: Advanced</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-val hero-metric-val--title">Business Analytics</div>
+              <div class="hero-metric-label" data-i18n="hero.m4">Wharton Online · 65 h</div>
+            </div>
+          </div>
+
+          <div class="hero-stack-strip" aria-label="Tecnologías principales">
+            <span class="stack-pill">Python</span>
+            <span class="stack-pill">SQL / MySQL / PostgreSQL</span>
+            <span class="stack-pill">MongoDB</span>
+            <span class="stack-pill">RDF / SPARQL</span>
+            <span class="stack-pill">Flask · REST API</span>
+            <span class="stack-pill">Docker</span>
+            <span class="stack-pill">Kubernetes</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02 // ABOUT ("De la pista a los datos") -->
+    <section class="section section-light" id="acerca">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="mono-tag" data-i18n="about.tag">01 // ACERCA DE MÍ</span>
+          <h2 class="section-title" data-i18n="about.titleHtml">De leer el partido en la pista a <span class="accent">leerlo con datos.</span></h2>
+          <p class="section-lead" data-i18n="about.lead">
+            Mi trayectoria une la disciplina del deporte nacional, la exigencia técnica de la ingeniería de datos y el foco en el impacto real de negocio.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story reveal">
+            <p data-i18n="about.p1">
+              En septiembre de 2024 me mudé de <strong>Sevilla a Madrid</strong> para estudiar el Grado en <strong>Ingeniería y Sistemas de Datos</strong> en la Universidad Politécnica de Madrid y competir en <strong>OK Liga Plata</strong> —segunda división nacional de hockey sobre patines— con el Club Patín Alcobendas.
+            </p>
+            <p data-i18n="about.p2">
+              Llevo jugando al hockey sobre patines desde los cuatro años —con experiencia en campeonatos de España, europeos y convocatorias de selección—, un deporte que me enseñó a decidir rápido bajo presión, tolerar la frustración y organizarme con disciplina. Compaginar los entrenamientos y los viajes de liga con el primer año de carrera exigió constancia diaria, un esfuerzo que culminó con el <strong>Premio al Mejor Expediente Académico de Primer Curso</strong>.
+            </p>
+            <p data-i18n="about.p3">
+              Hoy canalizo esa misma exigencia en mi formación como <strong>ingeniero de datos</strong>, con el foco puesto en transformar información compleja en decisiones claras. Además, para ir más allá de la vertiente puramente técnica y entender cómo los datos generan impacto real, completé la especialización en <strong>Business Analytics de Wharton Online</strong>.
+            </p>
+
+            <blockquote class="about-quote" data-i18n="about.quoteHtml">
+              “Cambia el escenario, pero la forma de trabajar, el rigor analítico y las ganas de seguir aprendiendo en equipo <span>son exactamente las mismas.</span>”
+            </blockquote>
+
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <span class="pillar-num">01</span>
+                <h3 data-i18n="about.pil1Title">Subdelegado de Titulación</h3>
+                <p data-i18n="about.pil1Desc">Enlace entre alumnado y dirección en la ETSIT-UPM: mediación, comunicación y liderazgo.</p>
+              </div>
+              <div class="pillar-card">
+                <span class="pillar-num">02</span>
+                <h3 data-i18n="about.pil2Title">Colegio Mayor Aquinas</h3>
+                <p data-i18n="about.pil2Desc">Convivencia diaria y capacidad de adaptación rápida a perfiles y equipos diversos.</p>
+              </div>
+              <div class="pillar-card">
+                <span class="pillar-num">03</span>
+                <h3 data-i18n="about.pil3Title">Hostelería en Cádiz</h3>
+                <p data-i18n="about.pil3Desc">Atención al cliente y coordinación sala-cocina bajo picos de alta demanda (Calasanta Beach).</p>
+              </div>
+              <div class="pillar-card">
+                <span class="pillar-num">04</span>
+                <h3 data-i18n="about.pil4Title">Voluntariado Activo</h3>
+                <p data-i18n="about.pil4Desc">Proyecto Yo Nado Tú Donas (desde 2015), Fundación Real Betis Balompié y Fundomar.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-visual-stack reveal">
+            <figure class="story-photo-card">
+              <img src="assets/img/david-hockey.jpg" alt="David Astolfi compitiendo en hockey sobre patines en OK Liga Plata" loading="lazy">
+              <figcaption class="story-photo-caption">
+                <div>
+                  <strong data-i18n="about.photoTitle">Leer el partido bajo presión</strong>
+                  <span>OK Liga Plata · Club Patín Alcobendas</span>
+                </div>
+                <span class="route-badge">SEV → MAD</span>
+              </figcaption>
+            </figure>
+
+            <div class="next-steps-card">
+              <h3>
+                <span data-i18n="about.nextTitle">El siguiente paso</span>
+                <span class="mono-tag" style="font-size: 0.7rem;">ROADMAP</span>
+              </h3>
+              <ul class="next-steps-list">
+                <li>
+                  <strong data-i18n="about.next1Title">Prácticas en Consultoría Tecnológica / Datos</strong>
+                  <span data-i18n="about.next1Desc">Incorporación inmediata en Madrid (y disponibilidad para viajar) en proyectos de ingeniería de datos y analítica.</span>
+                </li>
+                <li>
+                  <strong data-i18n="about.next2Title">Erasmus en Cracovia (Polonia)</strong>
+                  <span data-i18n="about.next2Desc">Experiencia internacional para reforzar autonomía real y entorno profesional multicultural.</span>
+                </li>
+                <li>
+                  <strong data-i18n="about.next3Title">Scouting deportivo basado en estadística</strong>
+                  <span data-i18n="about.next3Desc">Proyecto propio de búsqueda de talento en fútbol y deportes de pista mediante métricas y pipelines de datos.</span>
+                </li>
+                <li>
+                  <strong data-i18n="about.next4Title">Máster especializado</strong>
+                  <span data-i18n="about.next4Desc">Profundización en Data Analytics, Inteligencia de Negocio o Finanzas Cuantitativas.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // VIDEO CV -->
+    <section class="section section-dark" id="video-cv">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="mono-tag" data-i18n="video.tag">02 // PRESENTACIÓN EN VÍDEO</span>
+          <h2 class="section-title" data-i18n="video.titleHtml">Mi historia en <span class="accent">dos minutos.</span></h2>
+          <p class="section-lead" data-i18n="video.lead">
+            Un recorrido directo por mi perfil, mis competencias técnicas y las experiencias personales que dan forma a mi manera de trabajar.
+          </p>
+        </div>
+
+        <div class="video-layout reveal">
+          <div class="video-frame">
+            <video id="videoCvPlayer" class="video-player" controls preload="metadata" playsinline>
+              <source src="assets/video/video-cv.mp4#t=0.1" type="video/mp4">
+              <span data-i18n="video.fallback">Tu navegador no soporta la reproducción de vídeo HTML5.</span>
+            </video>
+          </div>
+
+          <aside class="video-context-card">
+            <div>
+              <h3 data-i18n="video.summaryTitle">Estructura del perfil</h3>
+              <p style="font-size: 0.89rem; color: var(--slate-300); margin-top: 6px;" data-i18n="video.summarySub">
+                De la base común en Ingeniería de Datos a lo que complementa mi perfil en un equipo:
+              </p>
+
+              <ul class="video-highlights">
+                <li>
+                  <span class="vh-badge">01</span>
+                  <div>
+                    <strong data-i18n="video.h1Title">Base técnica compartida</strong>
+                    <span data-i18n="video.h1Desc">Python, SQL, NoSQL (MongoDB), datos enlazados (RDF/SPARQL), desarrollo de APIs REST y contenedores con Docker y Kubernetes.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="vh-badge">02</span>
+                  <div>
+                    <strong data-i18n="video.h2Title">Deporte, negocio y experiencia internacional</strong>
+                    <span data-i18n="video.h2Desc">La constancia aprendida en el hockey competitivo, la perspectiva de Business Analytics (Wharton) y mi formación internacional en inglés (C1).</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="vh-badge">03</span>
+                  <div>
+                    <strong data-i18n="video.h3Title">Trabajo con personas y resultados</strong>
+                    <span data-i18n="video.h3Desc">Subdelegado de titulación, experiencia con cliente en hostelería y más de una década en voluntariado.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="#contacto" class="btn btn-primary btn-sm" data-i18n="video.ctaContact">Hablemos de prácticas</a>
+              <a href="assets/docs/cv-david-astolfi.pdf" download class="btn btn-outline-light btn-sm" data-i18n="video.ctaCv">Descargar CV (PDF)</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // INFOGRAPHIC CV + DOCUMENT CV -->
+    <section class="section section-light" id="cv-infografico">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="mono-tag" data-i18n="cv.tag">03 // CURRÍCULUM INTERACTIVO</span>
+            <h2 class="section-title" data-i18n="cv.titleHtml">Mi perfil y trayectoria <span class="accent">de un vistazo.</span></h2>
+            <p class="section-lead" data-i18n="cv.lead">
+              Un resumen visual e interactivo de mis competencias, mi recorrido académico y deportivo, y mi currículum oficial listo para descargar.
+            </p>
+          </div>
+          <a href="assets/docs/cv-david-astolfi.pdf" download class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span data-i18n="cv.downloadTop">Descargar CV (PDF)</span>
+          </a>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="kpi-strip reveal">
+          <div class="kpi-card">
+            <div class="kpi-value">8,42 <span class="unit">/ 10</span></div>
+            <div class="kpi-title" data-i18n="cv.kpi1Title">Expediente ETSIT-UPM</div>
+            <div class="kpi-sub" data-i18n="cv.kpi1Sub">6 Matrículas de Honor · 1.º Premio de 1.º curso</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">C1 <span class="unit">CAE</span></div>
+            <div class="kpi-title" data-i18n="cv.kpi2Title">Inglés Avanzado</div>
+            <div class="kpi-sub" data-i18n="cv.kpi2Sub">Cambridge Certified · 1 año en Dorset (UK)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">65 <span class="unit">h</span></div>
+            <div class="kpi-title" data-i18n="cv.kpi3Title">Wharton Business Analytics</div>
+            <div class="kpi-sub" data-i18n="cv.kpi3Sub">University of Pennsylvania · Especialización</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">11 <span class="unit">años</span></div>
+            <div class="kpi-title" data-i18n="cv.kpi4Title">Compromiso y Liderazgo</div>
+            <div class="kpi-sub" data-i18n="cv.kpi4Sub">Voluntariado desde 2015 + Subdelegado UPM</div>
+          </div>
+        </div>
+
+        <!-- Primary Infographic Charts: Skill Matrix + Profile Radar -->
+        <div class="infographic-grid reveal">
+          <!-- Interactive Evidence-Based Competency Matrix -->
+          <div class="viz-card">
+            <div class="viz-header">
+              <div>
+                <h3 class="viz-title" data-i18n="cv.matrixTitle">Competencias Técnicas</h3>
+                <p class="viz-subtitle" data-i18n="cv.matrixSub">Ordenadas por nivel de dominio (escala 1–4 basada en uso real y proyectos). Filtra por área:</p>
+              </div>
+            </div>
+
+            <div class="filter-pills" id="skillFilters" role="tablist" aria-label="Filtrar competencias">
+              <!-- Populated dynamically by infographic.js -->
+            </div>
+
+            <div class="scale-legend" id="scaleLegend">
+              <!-- Populated dynamically by infographic.js -->
+            </div>
+
+            <div class="skill-matrix" id="skillMatrix">
+              <!-- Populated dynamically by infographic.js -->
+            </div>
+          </div>
+
+          <!-- Interactive 5-Axis SVG Profile Radar -->
+          <div class="viz-card">
+            <div class="viz-header">
+              <div>
+                <h3 class="viz-title" data-i18n="cv.radarTitle">Balance de Perfil (5 Pilares)</h3>
+                <p class="viz-subtitle" data-i18n="cv.radarSub">Pasa el ratón o haz clic sobre cada vértice para ver la evidencia detrás del indicador (escala 1–5).</p>
+              </div>
+            </div>
+
+            <div class="radar-wrap">
+              <div id="radarChartContainer" style="width: 100%; display: flex; justify-content: center;"></div>
+              <div class="radar-detail-box" id="radarDetailBox">
+                <!-- Populated dynamically by infographic.js -->
+              </div>
+              <div class="radar-pillar-list" id="radarPillarList">
+                <!-- Populated dynamically by infographic.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Infographic Row: Timeline + CEFR Languages & Certifications -->
+        <div class="infographic-bottom reveal">
+          <!-- Interactive Filterable Timeline -->
+          <div class="viz-card">
+            <div class="viz-header">
+              <div>
+                <h3 class="viz-title" data-i18n="cv.timelineTitle">Línea Temporal de Trayectoria</h3>
+                <p class="viz-subtitle" data-i18n="cv.timelineSub">Formación, deporte competitivo, experiencia laboral y voluntariado.</p>
+              </div>
+            </div>
+
+            <div class="filter-pills" id="timelineFilters" role="tablist" aria-label="Filtrar trayectoria">
+              <!-- Populated dynamically by infographic.js -->
+            </div>
+
+            <div class="timeline-list" id="timelineList">
+              <!-- Populated dynamically by infographic.js -->
+            </div>
+          </div>
+
+          <!-- Languages (CEFR), Wharton Credential & Soft Skills -->
+          <div class="viz-card">
+            <div class="viz-header">
+              <div>
+                <h3 class="viz-title" data-i18n="cv.langTitle">Idiomas (Marco MCER) y Credenciales</h3>
+                <p class="viz-subtitle" data-i18n="cv.langSub">Escala estandarizada A1–C2 y certificaciones verificables.</p>
+              </div>
+            </div>
+
+            <div class="cefr-block">
+              <div class="cefr-row">
+                <div class="cefr-head">
+                  <strong data-i18n="cv.esName">Español</strong>
+                  <span data-i18n="cv.esLevel">Lengua materna</span>
+                </div>
+                <div class="cefr-steps" aria-label="Nivel nativo">
+                  <span class="cefr-step reached">A1</span>
+                  <span class="cefr-step reached">A2</span>
+                  <span class="cefr-step reached">B1</span>
+                  <span class="cefr-step reached">B2</span>
+                  <span class="cefr-step reached">C1</span>
+                  <span class="cefr-step current">C2+</span>
+                </div>
+              </div>
+
+              <div class="cefr-row">
+                <div class="cefr-head">
+                  <strong data-i18n="cv.enName">Inglés</strong>
+                  <span>C1 · Cambridge Advanced</span>
+                </div>
+                <div class="cefr-steps" aria-label="Nivel C1 del marco MCER">
+                  <span class="cefr-step reached">A1</span>
+                  <span class="cefr-step reached">A2</span>
+                  <span class="cefr-step reached">B1</span>
+                  <span class="cefr-step reached">B2</span>
+                  <span class="cefr-step current">C1</span>
+                  <span class="cefr-step">C2</span>
+                </div>
+                <p class="cefr-note" data-i18n="cv.enNote">Curso escolar completo 2018/19 en Dorset (Reino Unido).</p>
+              </div>
+            </div>
+
+            <div class="cert-box">
+              <span class="cert-kicker" data-i18n="cv.certKicker">CERTIFICACIÓN VERIFICADA · 07/2026</span>
+              <h4>Business Analytics Specialization</h4>
+              <p data-i18n="cv.certDesc">Wharton Online (University of Pennsylvania) · 65 h en analítica de clientes, operaciones, personas y contabilidad.</p>
+              <a href="https://www.coursera.org/account/accomplishments/specialization/DYX9DYM1A358" target="_blank" rel="noopener noreferrer" class="cert-link">
+                <span data-i18n="cv.certVerify">Verificar credencial en Coursera</span> →
+              </a>
+            </div>
+
+            <div>
+              <h4 style="font-family: var(--font-display); font-size: 0.96rem; margin-bottom: 4px;" data-i18n="cv.softTitle">Competencias transversales y logística</h4>
+              <div class="soft-skills-wrap" id="softSkillsWrap">
+                <!-- Populated dynamically by infographic.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document CV Viewer & Download Card -->
+        <div class="cv-doc-card reveal">
+          <div class="cv-doc-top">
+            <div class="cv-doc-info">
+              <span class="mono-tag" style="color: var(--cyan-400); margin-bottom: 8px;" data-i18n="cv.docTag">FORMATO DOCUMENTO OFICIAL</span>
+              <h3 data-i18n="cv.docTitle">Currículum Vitae en PDF (actualizado)</h3>
+              <p data-i18n="cv.docDesc">
+                Versión revisada y alineada con mi marca personal, lista para descargar, abrir en pestaña nueva o consultar directamente aquí.
+              </p>
+            </div>
+            <div class="cv-doc-actions">
+              <button type="button" class="btn btn-outline-light" id="togglePdfBtn" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span data-i18n="cv.previewBtn">Previsualizar PDF</span>
+              </button>
+              <a href="assets/docs/cv-david-astolfi.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light" data-i18n="cv.openNewTab">
+                Abrir en pestaña
+              </a>
+              <a href="assets/docs/cv-david-astolfi.pdf" download="CV_David_Astolfi_Laffitte.pdf" class="btn btn-primary" data-i18n="cv.downloadDoc">
+                Descargar PDF
+              </a>
+            </div>
+          </div>
+
+          <div class="cv-preview-drawer" id="pdfPreviewDrawer">
+            <div class="cv-viewer-bar">
+              <span class="cv-viewer-title">
+                <span class="cv-viewer-dot" aria-hidden="true"></span>
+                CV_David_Astolfi_Laffitte.pdf · A4 (1/1)
+              </span>
+              <div class="cv-viewer-controls">
+                <button type="button" class="copy-btn" id="cvZoomBtn" data-i18n="cv.zoomIn">Ampliar</button>
+                <a href="assets/docs/cv-david-astolfi.pdf" target="_blank" rel="noopener noreferrer" class="copy-btn" data-i18n="cv.openOriginal">PDF original ↗</a>
+              </div>
+            </div>
+            <div class="cv-viewer-stage">
+              <img src="assets/docs/cv-preview.jpg" alt="Vista previa del Currículum Vitae de David Astolfi Laffitte" class="cv-sheet-img" id="cvSheetImg" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // PROJECTS (Only the 2 GitHub repositories requested) -->
+    <section class="section section-white" id="proyectos">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="mono-tag" data-i18n="projects.tag">04 // PROYECTOS EN GITHUB</span>
+            <h2 class="section-title" data-i18n="projects.titleHtml">Código publicado y <span class="accent">arquitectura real.</span></h2>
+            <p class="section-lead" data-i18n="projects.lead">
+              Los dos proyectos que tengo actualmente documentados y accesibles en mi repositorio público de GitHub.
+            </p>
+          </div>
+          <a href="https://github.com/Astolfi33" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+            <span data-i18n="projects.allGithub">Ver perfil completo en GitHub</span> →
+          </a>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Web App & REST API OK Liga -->
+          <article class="project-card reveal">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">WEB · REST API · OPENAPI 3.0</span>
+                <span class="project-date">02/2026 – 06/2026</span>
+              </div>
+              <h3 data-i18n="projects.p1Title">Aplicación Web y API REST — Estadísticas OK Liga</h3>
+              <p class="project-desc" data-i18n="projects.p1Desc">
+                Diseño, desarrollo y despliegue de una aplicación cliente-servidor y API REST (<code>/api/v1/equipos</code>) para gestionar clubes y estadísticas de la OK Liga de hockey sobre patines.
+              </p>
+              <ul class="project-points">
+                <li data-i18n="projects.p1B1">Backend modular con Flask Blueprints, control de acceso y persistencia relacional en MySQL 8.0 mediante SQLAlchemy ORM.</li>
+                <li data-i18n="projects.p1B2">Contrato de API documentado con OpenAPI 3.0.3 (CRUD completo de equipos y usuarios: ciudad, CCAA, pabellón, capacidad, máximo anotador).</li>
+                <li data-i18n="projects.p1B3">Búsqueda con filtros combinados por nombre y ciudad vía parámetros GET en servidor y despliegue con Docker.</li>
+              </ul>
+              <div class="project-tags">
+                <span class="tag-chip">Python</span>
+                <span class="tag-chip">Flask</span>
+                <span class="tag-chip">MySQL 8.0</span>
+                <span class="tag-chip">SQLAlchemy</span>
+                <span class="tag-chip">OpenAPI 3.0</span>
+                <span class="tag-chip">Docker</span>
+                <span class="tag-chip">HTML/CSS</span>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://github.com/Astolfi33/Desarrollo-y-Despliegue-de-Aplicacion-Web-y-API-REST" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <span data-i18n="projects.viewRepo">Ver repositorio en GitHub</span> →
+              </a>
+              <a href="blog/arquitectura-datos-ok-liga.html" class="btn btn-outline-dark btn-sm" data-i18n="projects.readCase">
+                Leer artículo técnico
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: Modular Python Projects -->
+          <article class="project-card reveal">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">PYTHON · OOP · UNIT TESTING</span>
+                <span class="project-date">09/2024 – 01/2025</span>
+              </div>
+              <h3 data-i18n="projects.p2Title">Proyectos de Programación Modular en Python</h3>
+              <p class="project-desc" data-i18n="projects.p2Desc">
+                Colección de tres proyectos desarrollados en la asignatura de Programación (ETSIT-UPM), evolucionando desde lógica estructurada hasta arquitectura orientada a objetos con tests automatizados.
+              </p>
+              <ul class="project-points">
+                <li data-i18n="projects.p2B1"><strong>Módulo 1 (Utilidades):</strong> funciones tipadas para procesamiento de texto, detección de palíndromos y conversión de divisas.</li>
+                <li data-i18n="projects.p2B2"><strong>Módulo 2 (Lista de la compra):</strong> doble implementación —procedural y orientada a objetos con clases— validada con baterías de pruebas.</li>
+                <li data-i18n="projects.p2B3"><strong>Módulo 3 (Asistente virtual modular):</strong> arquitectura extensible basada en la clase abstracta <code>Habilidad</code>, herencia, polimorfismo y parsing de comandos con <code>shlex</code>.</li>
+              </ul>
+              <div class="project-tags">
+                <span class="tag-chip">Python 3.12</span>
+                <span class="tag-chip">Type Hints</span>
+                <span class="tag-chip" data-i18n="projects.p2TagOop">Orientación a Objetos</span>
+                <span class="tag-chip">Unit Testing</span>
+                <span class="tag-chip">Git</span>
+                <span class="tag-chip">Linux</span>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://github.com/Astolfi33/Proyectos-de-Programacion" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <span data-i18n="projects.viewRepo">Ver repositorio en GitHub</span> →
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 // BLOG DE INGENIERÍA DE DATOS -->
+    <section class="section section-light" id="blog">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="mono-tag" data-i18n="blog.tag">05 // BLOG DE INGENIERÍA DE DATOS</span>
+          <h2 class="section-title" data-i18n="blog.titleHtml">Ideas y casos reales en <span class="accent">ingeniería de datos.</span></h2>
+          <p class="section-lead" data-i18n="blog.lead">
+            Artículos integrados en mi espacio personal sobre diseño de arquitecturas de datos, calidad del dato y su conexión con decisiones de negocio.
+          </p>
+        </div>
+
+        <div class="blog-grid">
+          <!-- Blog Post 1 -->
+          <article class="blog-card reveal">
+            <div class="blog-banner">
+              <div class="blog-meta">
+                <span>DATA ARCHITECTURE · SPORTS ANALYTICS</span>
+                <span>•</span>
+                <span data-i18n="blog.p1Meta">7 min lectura · Dic 2026</span>
+              </div>
+              <h3 data-i18n="blog.p1Title">De la pista a la API: cómo diseñar una arquitectura de datos para estadísticas deportivas (Caso OK Liga)</h3>
+            </div>
+            <div class="blog-body">
+              <p data-i18n="blog.p1Excerpt">
+                Cómo pasar de datos dispersos de equipos y pabellones a una API REST documentada en OpenAPI 3.0 sobre MySQL y SQLAlchemy, y qué piezas hacen falta para evolucionar ese modelo hacia un sistema real de scouting deportivo.
+              </p>
+              <div class="blog-footer">
+                <div class="project-tags" style="margin-top: 0;">
+                  <span class="tag-chip">OpenAPI 3.0</span>
+                  <span class="tag-chip">MySQL</span>
+                  <span class="tag-chip">Flask</span>
+                </div>
+                <a href="blog/arquitectura-datos-ok-liga.html" class="read-more">
+                  <span data-i18n="blog.readArticle">Leer artículo</span> →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog Post 2 -->
+          <article class="blog-card reveal">
+            <div class="blog-banner blog-banner-alt">
+              <div class="blog-meta">
+                <span>DATA QUALITY · BUSINESS ANALYTICS</span>
+                <span>•</span>
+                <span data-i18n="blog.p2Meta">6 min lectura · Dic 2026</span>
+              </div>
+              <h3 data-i18n="blog.p2Title">Más allá del código: por qué la calidad del dato y el contexto de negocio definen un buen pipeline</h3>
+            </div>
+            <div class="blog-body">
+              <p data-i18n="blog.p2Excerpt">
+                Un pipeline ETL puede ejecutarse sin errores y aun así producir decisiones equivocadas. Repaso práctico de las 5 dimensiones críticas de calidad del dato y cómo alinearlas con los pilares de analítica de negocio (clientes, operaciones, personas y finanzas).
+              </p>
+              <div class="blog-footer">
+                <div class="project-tags" style="margin-top: 0;">
+                  <span class="tag-chip">ETL</span>
+                  <span class="tag-chip">Data Quality</span>
+                  <span class="tag-chip">Business Analytics</span>
+                </div>
+                <a href="blog/calidad-dato-contexto-negocio.html" class="read-more">
+                  <span data-i18n="blog.readArticle">Leer artículo</span> →
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 // CONTACT -->
+    <section class="section section-dark" id="contacto">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <span class="mono-tag" data-i18n="contact.tag">06 // CONTACTO</span>
+            <h2 class="section-title" data-i18n="contact.titleHtml">¿Buscas talento junior en datos? <span class="accent">Hablemos.</span></h2>
+            <p class="section-lead" data-i18n="contact.lead">
+              Busco incorporarme a un equipo de ingeniería o consultoría de datos donde aportar rigor técnico, capacidad analítica y trabajo en equipo desde el primer día.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-item">
+                <div class="contact-item-left">
+                  <div class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  </div>
+                  <div>
+                    <span class="contact-label">Email</span>
+                    <a href="mailto:davidastolfi6@gmail.com" class="contact-val">davidastolfi6@gmail.com</a>
+                  </div>
+                </div>
+                <button type="button" class="copy-btn" data-copy="davidastolfi6@gmail.com" data-i18n="contact.copy">Copiar</button>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-left">
+                  <div class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  </div>
+                  <div>
+                    <span class="contact-label" data-i18n="contact.phoneLabel">Teléfono</span>
+                    <a href="tel:+34660020308" class="contact-val">+34 660 020 308</a>
+                  </div>
+                </div>
+                <button type="button" class="copy-btn" data-copy="+34 660 020 308" data-i18n="contact.copy">Copiar</button>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-left">
+                  <div class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  </div>
+                  <div>
+                    <span class="contact-label" data-i18n="contact.locLabel">Ubicación y Disponibilidad</span>
+                    <span class="contact-val" data-i18n="contact.locVal">Madrid, España · Prácticas (disponible para viajar)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-socials">
+              <a href="https://www.linkedin.com/in/david-astolfi-laffitte/" target="_blank" rel="noopener noreferrer" class="social-chip">LinkedIn ↗</a>
+              <a href="https://github.com/Astolfi33" target="_blank" rel="noopener noreferrer" class="social-chip">GitHub ↗</a>
+              <a href="https://www.kaggle.com/dastolfi" target="_blank" rel="noopener noreferrer" class="social-chip">Kaggle ↗</a>
+            </div>
+          </div>
+
+          <!-- Direct Contact Form (FormSubmit AJAX + seamless mailto/copy fallback) -->
+          <div class="contact-form-card reveal">
+            <h3 data-i18n="contact.formTitle">Envíame un mensaje directo</h3>
+            <p data-i18n="contact.formSub">Déjame tus datos y tu mensaje; me llegará directamente a mi correo para responderte cuanto antes.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cfName" data-i18n="contact.fName">Nombre *</label>
+                  <input type="text" id="cfName" name="name" required placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                  <label for="cfEmail" data-i18n="contact.fEmail">Tu correo electrónico *</label>
+                  <input type="email" id="cfEmail" name="email" required placeholder="nombre@empresa.com">
+                </div>
+                <div class="form-group">
+                  <label for="cfOrg" data-i18n="contact.fOrg">Empresa / Organización</label>
+                  <input type="text" id="cfOrg" name="org" placeholder="Consultora, universidad...">
+                </div>
+                <div class="form-group">
+                  <label for="cfTopic" data-i18n="contact.fTopic">Motivo del contacto</label>
+                  <select id="cfTopic" name="topic">
+                    <option value="Prácticas en Ingeniería de Datos" data-i18n="contact.opt1">Prácticas en Ingeniería de Datos</option>
+                    <option value="Proyecto / Colaboración en Datos" data-i18n="contact.opt2">Proyecto / Colaboración en Datos</option>
+                    <option value="Consulta sobre el portfolio o blog" data-i18n="contact.opt3">Consulta sobre el portfolio o blog</option>
+                    <option value="Otro asunto" data-i18n="contact.opt4">Otro asunto</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="cfMessage" data-i18n="contact.fMsg">Mensaje *</label>
+                  <textarea id="cfMessage" name="message" required placeholder="Cuéntame en qué puedo aportar valor..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="cfSubmitBtn" data-i18n="contact.fSubmit">
+                  Enviar mensaje
+                </button>
+                <span class="form-hint" data-i18n="contact.fHint">Destino: davidastolfi6@gmail.com</span>
+              </div>
+
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite">
+                <div id="formFeedbackText"></div>
+                <div class="form-feedback-actions">
+                  <button type="button" class="btn btn-outline-dark btn-sm" id="copyFormattedBtn" data-i18n="contact.copyMsg">Copiar mensaje redactado</button>
+                  <a id="directMailtoLink" href="mailto:davidastolfi6@gmail.com" class="btn btn-primary btn-sm" data-i18n="contact.openMail">Abrir cliente de correo</a>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">DA</span>
+        <div class="footer-identity">
+          <strong>David Astolfi Laffitte</strong>
+          <a href="mailto:davidastolfi6@gmail.com">davidastolfi6@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="footer-nav-wrap">
+        <div class="footer-links">
+          <a href="#inicio" data-i18n="footer.top">Inicio</a>
+          <a href="#cv-infografico" data-i18n="nav.cv">Currículum</a>
+          <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+          <a href="#blog" data-i18n="nav.blog">Blog</a>
+          <a href="assets/docs/cv-david-astolfi.pdf" download>CV (PDF)</a>
+        </div>
+        <span class="footer-divider" aria-hidden="true"></span>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/in/david-astolfi-laffitte/" target="_blank" rel="noopener noreferrer" class="footer-social-btn">LinkedIn ↗</a>
+          <a href="https://github.com/Astolfi33" target="_blank" rel="noopener noreferrer" class="footer-social-btn">GitHub ↗</a>
+          <a href="https://www.kaggle.com/dastolfi" target="_blank" rel="noopener noreferrer" class="footer-social-btn">Kaggle ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating-actions" aria-label="Accesos rápidos">
+    <button type="button" class="fab-btn fab-btn--contact show" id="quickContactBtn" title="Ir al formulario de contacto" aria-label="Ir al formulario de contacto">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+        <polyline points="22,6 12,13 2,6"></polyline>
+      </svg>
+    </button>
+    <button type="button" class="fab-btn" id="backToTop" title="Volver arriba" aria-label="Volver arriba">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <script src="js/translations.js"></script>
+  <script src="js/infographic.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

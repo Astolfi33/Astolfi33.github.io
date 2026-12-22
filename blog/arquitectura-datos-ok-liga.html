@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De la pista a la API: arquitectura de datos para estadísticas deportivas — David Astolfi Laffitte</title>
+  <meta name="description" content="Caso práctico de arquitectura de datos y API REST en Flask, MySQL 8.0, SQLAlchemy y OpenAPI 3.0.3 para estadísticas de la OK Liga de hockey sobre patines.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23091326'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='monospace' font-weight='700' font-size='28'%3EDA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body
+  data-article-page="true"
+  data-title-es="De la pista a la API: arquitectura de datos para estadísticas deportivas — David Astolfi"
+  data-title-en="From the Rink to the API: Data Architecture for Sports Analytics — David Astolfi"
+>
+  <!-- Shared Navigation -->
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="David Astolfi Laffitte">
+        <span class="brand-mark">DA</span>
+        <span class="brand-text">
+          <span class="brand-name">David Astolfi</span>
+          <span class="brand-sub">DATA ENGINEERING · BLOG</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navegación del blog">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="../index.html#acerca" data-i18n="nav.about">Acerca de</a></li>
+          <li><a href="../index.html#video-cv" data-i18n="nav.video">Presentación</a></li>
+          <li><a href="../index.html#cv-infografico" data-i18n="nav.cv">Currículum</a></li>
+          <li><a href="../index.html#proyectos" data-i18n="nav.projects">Proyectos</a></li>
+          <li><a href="../index.html#blog" class="active" data-i18n="nav.blog">Blog</a></li>
+          <li><a href="../index.html#contacto" data-i18n="nav.contact">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="../assets/docs/cv-david-astolfi.pdf" download class="btn btn-primary btn-sm nav-cv-btn" data-i18n="nav.downloadCv">Descargar CV</a>
+        <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-label="Abrir menú" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- ======================================================================
+       SPANISH VERSION
+       ====================================================================== -->
+  <div data-lang-block="es">
+    <section class="article-hero">
+      <div class="container">
+        <a href="../index.html#blog" class="back-link">← Volver al inicio y blog</a>
+        <span class="mono-tag" style="display: flex; color: var(--cyan-400); margin-bottom: 12px;">DATA ARCHITECTURE · SPORTS ANALYTICS</span>
+        <h1>De la pista a la API: cómo diseñar una arquitectura de datos para estadísticas deportivas (Caso OK Liga)</h1>
+        <div class="article-meta-bar">
+          <span>Por David Astolfi Laffitte</span>
+          <span>•</span>
+          <span>Diciembre 2026</span>
+          <span>•</span>
+          <span>7 min de lectura</span>
+          <span>•</span>
+          <span>Flask · MySQL 8.0 · SQLAlchemy · OpenAPI 3.0</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="container article-layout">
+      <aside class="article-toc">
+        <h2>Índice</h2>
+        <ol>
+          <li><a href="#es-origen">1. El problema: datos deportivos sin estructura</a></li>
+          <li><a href="#es-arquitectura">2. Arquitectura cliente-servidor y capas</a></li>
+          <li><a href="#es-contrato">3. Contrato OpenAPI 3.0 y modelado relacional</a></li>
+          <li><a href="#es-filtros">4. Filtros combinados y diseño de consultas</a></li>
+          <li><a href="#es-scouting">5. Siguiente nivel: del CRUD al scouting analítico</a></li>
+        </ol>
+      </aside>
+
+      <article class="article-content">
+        <h2 id="es-origen">1. El problema: datos deportivos sin estructura</h2>
+        <p>
+          Cuando compites durante años en hockey sobre patines —en mi caso hasta <strong>OK Liga Plata</strong> con el Club Patín Alcobendas—, te acostumbras a analizar rivales mirando tablas federativas, PDFs de actas y hojas dispersas. El dato existe, pero rara vez está modelado de forma limpia, consultable por API o preparado para análisis reproducibles.
+        </p>
+        <p>
+          Al plantear mi proyecto de <strong>Tecnologías Web en la ETSIT-UPM</strong>, decidí unir ese dominio que conozco desde dentro con la ingeniería de datos: construir una aplicación web y una <strong>API REST completa para gestionar los equipos de la OK Liga</strong>, documentada con OpenAPI 3.0.3 y respaldada por MySQL 8.0 y SQLAlchemy.
+        </p>
+
+        <div class="callout-box">
+          <strong>Principio clave de ingeniería de datos:</strong> antes de hablar de modelos predictivos o cuadros de mando avanzados, cualquier iniciativa de analítica deportiva necesita una capa de ingesta y servicio con <strong>esquema bien tipado, integridad referencial y contratos explícitos</strong>.
+        </div>
+
+        <h2 id="es-arquitectura">2. Arquitectura cliente-servidor y separación de responsabilidades</h2>
+        <p>
+          Un error habitual en proyectos iniciales es mezclar consultas SQL, reglas de acceso y renderizado de vistas en un único archivo monolítico. Para evitarlo, la aplicación se estructuró en capas modulares dentro de Flask:
+        </p>
+        <ul>
+          <li><strong>Blueprints de rutas y API (<code>/equipos</code>, <code>/usuarios</code>, <code>/api/v1/equipos</code>):</strong> desacoplan la interfaz HTML renderizada en servidor de los endpoints JSON consumibles por terceros o scripts de análisis.</li>
+          <li><strong>Capa de control de acceso (<code>access_control.py</code>) y validación:</strong> controla qué operaciones de creación, edición o borrado están permitidas antes de tocar la base de datos.</li>
+          <li><strong>Capa ORM (SQLAlchemy + <code>mysql-connector-python</code>):</strong> traduce objetos de dominio a tablas de MySQL 8.0, previniendo inyección SQL y garantizando tipos consistentes.</li>
+        </ul>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 760 210" width="100%" role="img" aria-label="Diagrama de arquitectura de datos OK Liga">
+            <defs>
+              <marker id="arrowEs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1463ff"/>
+              </marker>
+            </defs>
+            <!-- Boxes -->
+            <rect x="12" y="48" width="150" height="106" rx="12" fill="#091326" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="87" y="84" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">CONSUMIDORES</text>
+            <text x="87" y="106" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Web UI y Clientes</text>
+            <text x="87" y="126" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.5">Browser / Pandas / BI</text>
+
+            <rect x="205" y="48" width="165" height="106" rx="12" fill="#ffffff" stroke="#1463ff" stroke-width="2"/>
+            <text x="287" y="80" text-anchor="middle" fill="#1463ff" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">CAPA API Y RUTAS</text>
+            <text x="287" y="102" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Flask Blueprints</text>
+            <text x="287" y="122" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.5">OpenAPI 3.0.3 · /api/v1</text>
+            <text x="287" y="138" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.5">Filtros GET y Control Acceso</text>
+
+            <rect x="412" y="48" width="150" height="106" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="487" y="82" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">PERSISTENCIA</text>
+            <text x="487" y="104" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">SQLAlchemy ORM</text>
+            <text x="487" y="124" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.5">Validación y Modelos</text>
+
+            <rect x="604" y="48" width="144" height="106" rx="12" fill="#091326" stroke="#1463ff" stroke-width="1.5"/>
+            <text x="676" y="82" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">BASE DE DATOS</text>
+            <text x="676" y="104" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">MySQL 8.0</text>
+            <text x="676" y="124" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.5">Equipos · Usuarios</text>
+            <text x="676" y="140" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.5">Despliegue Docker</text>
+
+            <!-- Arrows -->
+            <line x1="162" y1="101" x2="199" y2="101" stroke="#1463ff" stroke-width="2" marker-end="url(#arrowEs)"/>
+            <line x1="370" y1="101" x2="406" y2="101" stroke="#1463ff" stroke-width="2" marker-end="url(#arrowEs)"/>
+            <line x1="562" y1="101" x2="598" y2="101" stroke="#1463ff" stroke-width="2" marker-end="url(#arrowEs)"/>
+          </svg>
+          <figcaption>Figura 1 — Flujo de datos desde el cliente y herramientas analíticas hasta la persistencia relacional en MySQL 8.0.</figcaption>
+        </figure>
+
+        <h2 id="es-contrato">3. Contrato OpenAPI 3.0 y modelado relacional</h2>
+        <p>
+          Desde la perspectiva de ingeniería de datos, el elemento más valioso del servicio no es solo que funcione hoy, sino que <strong>cualquier consumidor futuro sepa exactamente qué esquema esperar</strong>. Por eso el recurso <code>Equipo</code> se formalizó mediante una especificación <code>openapi.yaml</code> con campos obligatorios, tipos estrictos y códigos HTTP semánticos (<code>200</code>, <code>201</code>, <code>400</code>, <code>404</code>):
+        </p>
+
+<pre><code># Fragmento real del contrato OpenAPI 3.0.3 (app/openapi.yaml)
+components:
+  schemas:
+    Equipo:
+      type: object
+      required: [id, nombre, ciudad, ccaa, fundacion, pabellon, capacidad]
+      properties:
+        id:           { type: integer, example: 1 }
+        nombre:       { type: string,  example: "HC Liceo" }
+        ciudad:       { type: string,  example: "A Coruña" }
+        ccaa:         { type: string,  example: "Galicia" }
+        fundacion:    { type: integer, example: 1902 }
+        pabellon:     { type: string,  example: "Palacio de los Deportes de Riazor" }
+        capacidad:    { type: integer, example: 15000 }
+        max_anotador: { type: string,  example: "Jacobo Copa" }
+        usuario_id:   { type: string,  format: uuid }</code></pre>
+
+        <p>
+          Separar los esquemas <code>Equipo</code>, <code>NewEquipo</code> y <code>EditEquipo</code> evita exponer o sobrescribir claves primarias en peticiones de escritura y facilita la validación automática antes de persistir un registro.
+        </p>
+
+        <h2 id="es-filtros">4. Filtros combinados y diseño de consultas</h2>
+        <p>
+          Otro aspecto esencial en cualquier servicio de datos es cómo el usuario consulta subconjuntos sin descargarse la tabla entera. En el endpoint <code>GET /equipos</code> implementé filtrado por parámetros de URL (<code>nombre</code> y <code>ciudad</code>) combinables con lógica <code>AND</code>: si ambos están presentes, el resultado debe satisfacer ambas condiciones; y un botón de limpieza vuelve al estado base sin parámetros.
+        </p>
+        <p>
+          Al evolucionar hacia volúmenes mayores, este patrón se traslada directamente a <strong>consultas parametrizadas e indexadas en SQL</strong> (por ejemplo, índices compuestos sobre <code>(ccaa, ciudad)</code> o <code>temporada_id</code>) más paginación por cursor para mantener tiempos de respuesta estables.
+        </p>
+
+        <h2 id="es-scouting">5. Siguiente nivel: del CRUD al scouting deportivo con datos</h2>
+        <p>
+          Este proyecto es la primera piedra de uno de mis objetivos personales: construir un sistema de <strong>scouting deportivo basado en estadística</strong>. Para pasar de un catálogo de clubes a un pipeline analítico real, el modelo relacional debe evolucionar en tres direcciones:
+        </p>
+        <ol>
+          <li><strong>Granularidad de evento y partido:</strong> añadir tablas de hechos (<code>partidos</code>, <code>eventos_partido</code>, <code>minutos_jugados</code>) vinculadas a dimensiones (<code>jugadores</code>, <code>equipos</code>, <code>temporadas</code>) siguiendo un esquema en estrella.</li>
+          <li><strong>Métricas normalizadas por exposición:</strong> comparar jugadores por goles o recuperaciones totales engaña; hay que calcular métricas por 50 minutos (en hockey) o por 90 minutos (en fútbol) y ajustar por fuerza de la competición.</li>
+          <li><strong>Capa de ingesta automatizada y versionada:</strong> pipelines periódicos en Python/Pandas que validen integridad referencial antes de refrescar las tablas analíticas consumidas por la API.</li>
+        </ol>
+
+        <p>
+          Puedes revisar el código fuente completo del proyecto en mi repositorio de GitHub:
+          <a href="https://github.com/Astolfi33/Desarrollo-y-Despliegue-de-Aplicacion-Web-y-API-REST" target="_blank" rel="noopener noreferrer" style="color: var(--blue-600); font-weight: 600;">Desarrollo-y-Despliegue-de-Aplicacion-Web-y-API-REST ↗</a>.
+        </p>
+
+        <div class="article-author-box">
+          <div class="author-mini">
+            <img src="../assets/img/david-profile.jpg" alt="David Astolfi Laffitte">
+            <div>
+              <strong>David Astolfi Laffitte</strong>
+              <div style="font-size: 0.84rem; color: var(--slate-500);">Ingeniería y Sistemas de Datos · ETSIT-UPM</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="calidad-dato-contexto-negocio.html" class="btn btn-primary btn-sm">Siguiente artículo →</a>
+            <a href="../index.html#contacto" class="btn btn-outline-dark btn-sm">Contactar</a>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       ENGLISH VERSION
+       ====================================================================== -->
+  <div data-lang-block="en" hidden>
+    <section class="article-hero">
+      <div class="container">
+        <a href="../index.html#blog" class="back-link">← Back to home &amp; blog</a>
+        <span class="mono-tag" style="display: flex; color: var(--cyan-400); margin-bottom: 12px;">DATA ARCHITECTURE · SPORTS ANALYTICS</span>
+        <h1>From the Rink to the API: Designing a Data Architecture for Sports Analytics (OK Liga Case Study)</h1>
+        <div class="article-meta-bar">
+          <span>By David Astolfi Laffitte</span>
+          <span>•</span>
+          <span>December 2026</span>
+          <span>•</span>
+          <span>7 min read</span>
+          <span>•</span>
+          <span>Flask · MySQL 8.0 · SQLAlchemy · OpenAPI 3.0</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="container article-layout">
+      <aside class="article-toc">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#en-origin">1. The problem: unstructured sports data</a></li>
+          <li><a href="#en-arch">2. Client-server layers &amp; separation of concerns</a></li>
+          <li><a href="#en-contract">3. OpenAPI 3.0 contracts &amp; relational modeling</a></li>
+          <li><a href="#en-filters">4. Combined query filters &amp; data access</a></li>
+          <li><a href="#en-scouting">5. Next step: scaling from CRUD to scouting analytics</a></li>
+        </ol>
+      </aside>
+
+      <article class="article-content">
+        <h2 id="en-origin">1. The problem: unstructured sports data</h2>
+        <p>
+          After years competing in rink hockey—up to <strong>OK Liga Plata</strong> (Spain's second national division) with Club Patín Alcobendas—you get used to scouting opponents through federation PDFs, static standings tables, and scattered spreadsheets. The data exists, yet it is rarely modeled cleanly, served through a contract-first API, or structured for reproducible analysis.
+        </p>
+        <p>
+          For my <strong>Web Technologies project at ETSIT-UPM</strong>, I merged that firsthand domain knowledge with data engineering: building a web platform and a full <strong>REST API for OK Liga clubs and statistics</strong>, specified with OpenAPI 3.0.3 and backed by MySQL 8.0 and SQLAlchemy.
+        </p>
+
+        <div class="callout-box">
+          <strong>Core data engineering takeaway:</strong> before jumping into predictive models or glossy dashboards, any sports analytics effort needs a reliable serving and storage layer with <strong>typed schemas, referential integrity, and explicit API contracts</strong>.
+        </div>
+
+        <h2 id="en-arch">2. Client-server layers &amp; separation of concerns</h2>
+        <p>
+          A common pitfall in early engineering projects is mixing SQL queries, authorization checks, and view templates inside one monolithic file. Instead, the service was organized into modular Flask layers:
+        </p>
+        <ul>
+          <li><strong>Route &amp; API Blueprints (<code>/equipos</code>, <code>/usuarios</code>, <code>/api/v1/equipos</code>):</strong> decouple server-rendered HTML views from JSON endpoints consumable by scripts, notebooks, or BI tools.</li>
+          <li><strong>Access control layer (<code>access_control.py</code>):</strong> validates permissions before any create, update, or delete operation reaches storage.</li>
+          <li><strong>ORM layer (SQLAlchemy + <code>mysql-connector-python</code>):</strong> maps domain entities cleanly onto MySQL 8.0 tables, preventing SQL injection and enforcing consistent column types.</li>
+        </ul>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 760 210" width="100%" role="img" aria-label="OK Liga Data Architecture Diagram">
+            <defs>
+              <marker id="arrowEn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1463ff"/>
+              </marker>
+            </defs>
+            <rect x="12" y="48" width="150" height="106" rx="12" fill="#091326" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="87" y="84" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">CONSUMERS</text>
+            <text x="87" y="106" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Web UI &amp; Clients</text>
+            <text x="87" y="126" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.5">Browser / Pandas / BI</text>
+
+            <rect x="205" y="48" width="165" height="106" rx="12" fill="#ffffff" stroke="#1463ff" stroke-width="2"/>
+            <text x="287" y="80" text-anchor="middle" fill="#1463ff" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">API &amp; ROUTING</text>
+            <text x="287" y="102" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Flask Blueprints</text>
+            <text x="287" y="122" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.5">OpenAPI 3.0.3 · /api/v1</text>
+            <text x="287" y="138" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.5">GET Filters &amp; Access Control</text>
+
+            <rect x="412" y="48" width="150" height="106" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="487" y="82" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">PERSISTENCE</text>
+            <text x="487" y="104" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">SQLAlchemy ORM</text>
+            <text x="487" y="124" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="10.5">Validation &amp; Models</text>
+
+            <rect x="604" y="48" width="144" height="106" rx="12" fill="#091326" stroke="#1463ff" stroke-width="1.5"/>
+            <text x="676" y="82" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">DATABASE</text>
+            <text x="676" y="104" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">MySQL 8.0</text>
+            <text x="676" y="124" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.5">Teams · Users</text>
+            <text x="676" y="140" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="10.5">Docker Deployment</text>
+
+            <line x1="162" y1="101" x2="199" y2="101" stroke="#1463ff" stroke-width="2" marker-end="url(#arrowEn)"/>
+            <line x1="370" y1="101" x2="406" y2="101" stroke="#1463ff" stroke-width="2" marker-end="url(#arrowEn)"/>
+            <line x1="562" y1="101" x2="598" y2="101" stroke="#1463ff" stroke-width="2" marker-end="url(#arrowEn)"/>
+          </svg>
+          <figcaption>Figure 1 — End-to-end data flow from web and analytics consumers down to relational persistence in MySQL 8.0.</figcaption>
+        </figure>
+
+        <h2 id="en-contract">3. OpenAPI 3.0 contracts &amp; relational modeling</h2>
+        <p>
+          From a data engineering standpoint, the most durable asset of a service is a <strong>machine-readable contract</strong>. Defining <code>Equipo</code>, <code>NewEquipo</code>, and <code>EditEquipo</code> explicitly in <code>openapi.yaml</code> ensures strict field types, required attributes, and predictable HTTP semantics (<code>200</code>, <code>201</code>, <code>400</code>, <code>404</code>):
+        </p>
+
+<pre><code># Excerpt from the actual OpenAPI 3.0.3 spec (app/openapi.yaml)
+components:
+  schemas:
+    Equipo:
+      type: object
+      required: [id, nombre, ciudad, ccaa, fundacion, pabellon, capacidad]
+      properties:
+        id:           { type: integer, example: 1 }
+        nombre:       { type: string,  example: "HC Liceo" }
+        ciudad:       { type: string,  example: "A Coruña" }
+        ccaa:         { type: string,  example: "Galicia" }
+        fundacion:    { type: integer, example: 1902 }
+        pabellon:     { type: string,  example: "Palacio de los Deportes de Riazor" }
+        capacidad:    { type: integer, example: 15000 }
+        max_anotador: { type: string,  example: "Jacobo Copa" }
+        usuario_id:   { type: string,  format: uuid }</code></pre>
+
+        <h2 id="en-filters">4. Combined query filters &amp; data access</h2>
+        <p>
+          Serving data cleanly also means enabling focused queries without forcing clients to pull entire tables. On <code>GET /equipos</code>, I implemented composable URL query filters (<code>nombre</code> and <code>ciudad</code>) combined with logical <code>AND</code> semantics plus a clean reset path. As datasets scale, this pattern maps directly onto <strong>indexed parameterized SQL queries</strong> and cursor-based pagination.
+        </p>
+
+        <h2 id="en-scouting">5. Next step: scaling from CRUD to scouting analytics</h2>
+        <p>
+          This architecture is the foundation for one of my upcoming personal goals: building a <strong>statistics-driven sports scouting platform</strong>. Turning a club directory into an analytical scouting pipeline requires three natural evolutions:
+        </p>
+        <ol>
+          <li><strong>Event &amp; match granularity:</strong> adding fact tables (<code>matches</code>, <code>match_events</code>, <code>minutes_played</code>) joined to conformed dimensions (<code>players</code>, <code>clubs</code>, <code>seasons</code>) in a star schema.</li>
+          <li><strong>Exposure-normalized metrics:</strong> raw totals mislead; scouting requires per-50-minute (rink hockey) or per-90-minute (football) rates adjusted for league strength.</li>
+          <li><strong>Automated, versioned ingestion:</strong> scheduled Python/Pandas pipelines validating referential integrity before refreshing analytical serving tables.</li>
+        </ol>
+
+        <p>
+          Explore the full source code on GitHub:
+          <a href="https://github.com/Astolfi33/Desarrollo-y-Despliegue-de-Aplicacion-Web-y-API-REST" target="_blank" rel="noopener noreferrer" style="color: var(--blue-600); font-weight: 600;">Desarrollo-y-Despliegue-de-Aplicacion-Web-y-API-REST ↗</a>.
+        </p>
+
+        <div class="article-author-box">
+          <div class="author-mini">
+            <img src="../assets/img/david-profile.jpg" alt="David Astolfi Laffitte">
+            <div>
+              <strong>David Astolfi Laffitte</strong>
+              <div style="font-size: 0.84rem; color: var(--slate-500);">Data Engineering &amp; Systems · ETSIT-UPM</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="calidad-dato-contexto-negocio.html" class="btn btn-primary btn-sm">Next article →</a>
+            <a href="../index.html#contacto" class="btn btn-outline-dark btn-sm">Get in touch</a>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">DA</span>
+        <div class="footer-identity">
+          <strong>David Astolfi Laffitte</strong>
+          <a href="mailto:davidastolfi6@gmail.com">davidastolfi6@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="footer-nav-wrap">
+        <div class="footer-links">
+          <a href="../index.html" data-i18n="footer.top">Inicio</a>
+          <a href="../index.html#cv-infografico" data-i18n="nav.cv">Currículum</a>
+          <a href="../index.html#blog" data-i18n="nav.blog">Blog</a>
+          <a href="../assets/docs/cv-david-astolfi.pdf" download>CV (PDF)</a>
+        </div>
+        <span class="footer-divider" aria-hidden="true"></span>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/in/david-astolfi-laffitte/" target="_blank" rel="noopener noreferrer" class="footer-social-btn">LinkedIn ↗</a>
+          <a href="https://github.com/Astolfi33" target="_blank" rel="noopener noreferrer" class="footer-social-btn">GitHub ↗</a>
+          <a href="https://www.kaggle.com/dastolfi" target="_blank" rel="noopener noreferrer" class="footer-social-btn">Kaggle ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating-actions" aria-label="Accesos rápidos">
+    <a href="../index.html#contacto" class="fab-btn fab-btn--contact show" id="quickContactBtn" title="Ir al formulario de contacto" aria-label="Ir al formulario de contacto">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+        <polyline points="22,6 12,13 2,6"></polyline>
+      </svg>
+    </a>
+    <button type="button" class="fab-btn" id="backToTop" title="Volver arriba" aria-label="Volver arriba">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <script src="../js/translations.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Carpeta local de archivos fuente (no subir a GitHub Pages)
+material/
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
