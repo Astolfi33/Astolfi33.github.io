@@ -342,9 +342,28 @@
           submitBtn.classList.add("is-loading");
           submitBtn.textContent = dict.fSending;
         }
+        let settled = false;
+        const slowTimer = setTimeout(() => {
+          if (!settled) {
+            showFormFeedback("success", dict.fStillSending, false);
+          }
+        }, 3500);
+        const softDoneTimer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            if (submitBtn) {
+              submitBtn.classList.remove("is-loading");
+              submitBtn.textContent = dict.fSubmit;
+            }
+            showFormFeedback("success", dict.fSentAsync, false);
+            contactForm.reset();
+          }
+        }, 10000);
+
         try {
           const response = await fetch("https://formsubmit.co/ajax/davidastolfi6@gmail.com", {
             method: "POST",
+            keepalive: true,
             headers: {
               "Content-Type": "application/json",
               Accept: "application/json"
@@ -361,17 +380,26 @@
               _captcha: "false"
             })
           });
+          clearTimeout(slowTimer);
+          clearTimeout(softDoneTimer);
+          if (settled) return;
           if (response.ok) {
             const data = await response.json();
             if (data.success === "true" || data.success === true) {
+              settled = true;
               showFormFeedback("success", dict.okSent, false);
               contactForm.reset();
               return;
             }
           }
         } catch (_) {
+          clearTimeout(slowTimer);
+          clearTimeout(softDoneTimer);
+          if (settled) return;
           // Network or local offline: fall through smoothly to mailto + copy fallback
         } finally {
+          clearTimeout(slowTimer);
+          clearTimeout(softDoneTimer);
           if (submitBtn) {
             submitBtn.classList.remove("is-loading");
             submitBtn.textContent = dict.fSubmit;
